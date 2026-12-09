@@ -151,7 +151,7 @@ Keystore is NOT in this repo. Create your own for release builds.
 
 ## Credits
 
-- Dev: ZukiruGraphic / Rey - Jayapura, Indonesia
+- Dev: ZukiruGraphic / Rey
 - Made in: Termux on Android
 - Palette: Catppuccin Mocha
 - Font: JetBrainsMono Nerd Font
