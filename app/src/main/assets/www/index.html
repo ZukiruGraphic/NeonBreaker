@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+@font-face{ font-family:'Nerd'; src:url('fonts/JetBrainsMonoNerd.ttf') format('truetype'); font-display:swap; }
+
+#overlay{position:absolute;pointer-events:auto;touch-action:manipulation;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(17,17,27,0.88);backdrop-filter:blur(2px);z-index:10;text-align:center;padding:20px}
+#overlay h2{font-size:38px;letter-spacing:8px;color:#cba6f7;margin:0;text-shadow:0 0 24px #cba6f7}
+#overlay p{color:#cdd6f4;font-size:14px;letter-spacing:2px;line-height:1.8}
+#startBtn{font-family:'Nerd',monospace;margin-top:18px;background:#cba6f7;color:#1e1e2e;border:none;padding:14px 28px;border-radius:99px;font-family:monospace;font-weight:bold;font-size:18px;letter-spacing:3px;box-shadow:0 0 30px #cba6f788}
+.blink{animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+#high{color:#fab387}
+
+#overlay{position:absolute;pointer-events:auto;touch-action:manipulation;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(17,17,27,0.88);backdrop-filter:blur(2px);z-index:10;text-align:center;padding:20px}
+#overlay h2{font-size:38px;letter-spacing:8px;color:#cba6f7;margin:0;text-shadow:0 0 24px #cba6f7}
+#overlay p{color:#cdd6f4;font-size:14px;letter-spacing:2px;line-height:1.8}
+#startBtn{font-family:'Nerd',monospace;margin-top:18px;background:#cba6f7;color:#1e1e2e;border:none;padding:14px 28px;border-radius:99px;font-family:monospace;font-weight:bold;font-size:18px;letter-spacing:3px;box-shadow:0 0 30px #cba6f788}
+.blink{animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+#high{color:#fab387}
+
+*{box-sizing:border-box} html,body{margin:0;height:100%;background:#11111b;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;font-family:monospace;color:#cdd6f4}
+#hud{width:100%;max-width:800px;display:flex;flex-direction:column;padding:8px 12px 2px;font-size:16px;letter-spacing:1px;flex-shrink:0;white-space:nowrap} #hudRow1{display:flex;justify-content:space-between;align-items:center;width:100%} #hudRow2{display:flex;justify-content:flex-end;width:100%;min-height:28px} #lives{white-space:nowrap;flex-shrink:0}
+#score{color:#cba6f7}#pauseBtn{background:transparent;color:#cdd6f4;border:none;font-size:26px;line-height:1;padding:2px 6px;font-family:'Nerd',monospace}#lives{color:#f38ba8}
+.wrap{position:relative;width:100%;max-width:800px;flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start}
+canvas{width:100%;height:auto;aspect-ratio:800/640;max-height:100%;border:2px solid #313244;border-radius:12px;box-shadow:0 0 40px #cba6f755;touch-action:none;background:#1e1e2e}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.14) 0 1px,transparent 1px 4px);border-radius:12px}
+h1{font-size:14px;color:#6c7086;letter-spacing:6px;margin:8px;flex-shrink:0}
+#startBtn{font-family:'Nerd',monospace !important} #startBtn *{font-family:'Nerd',monospace !important} </style></head>
+<body><h1>NEON BREAKER</h1><div id="hud"><div id="hudRow1"><span id="score">LV 1 SCORE 0</span><span id="lives"></span></div><div id="hudRow2"><button id="pauseBtn">󰏤</button></div></div>
+<div class="wrap"><canvas id="game"></canvas><div class="scan"></div>
+<div id="overlay"><h2 id="overlayTitle">NEON<br>BREAKER</h2><p id="overlaySub">CLASSIC ARCADE<br>WITH MODERN NEON</p><p id="high">HIGH SCORE: 0</p><button id="startBtn">▶ TAP TO START</button><p class="blink">CATCH CAPSULES FOR POWER-UPS</p></div></div>
+<script src="game.js"></script></body></html>

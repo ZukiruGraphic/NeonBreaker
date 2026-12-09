@@ -1,0 +1,6 @@
+set(CMAKE_C_COMPILER "/data/data/com.termux/files/usr/bin/clang" CACHE FILEPATH "" FORCE)
+set(CMAKE_CXX_COMPILER "/data/data/com.termux/files/usr/bin/clang++" CACHE FILEPATH "" FORCE)
+set(CMAKE_C_COMPILER_TARGET "aarch64-linux-android24" CACHE STRING "" FORCE)
+set(CMAKE_CXX_COMPILER_TARGET "aarch64-linux-android24" CACHE STRING "" FORCE)
+set(CMAKE_SYSROOT "/data/data/com.termux/files/home/android-sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/linux-x86_64/sysroot" CACHE PATH "" FORCE)
+include("/data/data/com.termux/files/home/android-sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake")

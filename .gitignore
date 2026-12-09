@@ -1,0 +1,5 @@
+mykey.keystore
+*.apk
+build/
+.gradle/
+local.properties

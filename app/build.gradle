@@ -1,0 +1,28 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'com.reygames.neon'
+    compileSdk 34
+    signingConfigs {
+        release {
+            storeFile file('../mykey.keystore')
+            storePassword 'neon123'
+            keyAlias 'neon'
+            keyPassword 'neon123'
+        }
+    }
+    defaultConfig {
+        applicationId 'com.reygames.neon'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
