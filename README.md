@@ -6,7 +6,7 @@
 <p align="center">Classic Breakout / Arkanoid - retro + modern neon arcade.<br>Built entirely in Termux on Android. No PC. No Android Studio.</p>
 
 <p align="center">
-  <a href="https://github.com/ZukiruGraphic/NeonBreaker/releases/tag/v1.0"><img src="https://img.shields.io/badge/Download-v1.0-cba6f7?style=for-the-badge" alt="Download v1.0"></a>
+  <a href="https://github.com/ZukiruGraphic/NeonBreaker/releases/tag/v1.2.1"><img src="https://img.shields.io/badge/Download-v1.2.1-cba6f7?style=for-the-badge" alt="Download v1.2.1"></a>
   <img src="https://img.shields.io/badge/Built_in-Termux-89b4fa?style=for-the-badge" alt="Built in Termux">
   <img src="https://img.shields.io/badge/Theme-Catppuccin_Mocha-f5c2e7?style=for-the-badge" alt="Catppuccin Mocha">
 </p>
@@ -15,9 +15,9 @@
 
 ## Download
 
-> **v1.0 - [NeonBreaker-Release.apk](https://github.com/ZukiruGraphic/NeonBreaker/releases/tag/v1.0)**
+> **v1.2.1 - [NeonBreaker-Release.apk](https://github.com/ZukiruGraphic/NeonBreaker/releases/tag/v1.2.1)**
 >
-> Download, Install, Play. Signed release APK, 1.91 MB.
+> Download, Install, Play. Signed release APK, 2.0 MB.
 
 ---
 
@@ -25,7 +25,7 @@
 
 - **Move:** Drag anywhere on screen - paddle follows your finger by delta, not teleport. Slow drag = precise, fast flick = accelerated.
 - **Break:** Bounce the ball, break all bricks to clear the level.
-- **Power-ups:** Drop from bricks - M Multi-ball, W Wide paddle, + Extra life, S Slow ball.
+- **Power-ups:** Drop from bricks - M Multi-ball (3-ball icon), W Wide paddle (arrows), + Extra life (heart), S Slow ball (clock), D Shield (10s - bounces missed balls and auto-collects missed capsules).
 - **Boss:** Every 5 levels (Lv 5, 10, 15...). Big HP bar, must kill it + all bricks to clear.
 - **Pause:** Tap pause top-right, or it auto-pauses when you switch apps. Resume continues exact ball / brick / score position.
 - **Goal:** High score run. Every run resets to Lv 1 - high score is the progress.
@@ -67,6 +67,7 @@ No PC, no Android Studio. Everything in Termux on Android:
 - **Game engine:** Vanilla JavaScript on canvas - no engine, no framework. Custom loop, collision, particles, trail, shake, sound via WebAudio.
 - **Shell:** Java MainActivity + WebView. Java handles what WebView can't do reliably:
     - High score saved in SharedPreferences via JavascriptInterface (Game.saveHigh / Game.getHigh) - localStorage on file:// wiped on reopen, so this was the fix.
+    - Locked portrait orientation, config-change handling so game state survives rotation.
     - Fullscreen, no title bar.
 - **Theme:** Catppuccin Mocha - #1e1e2e background, #cba6f7 / #f5c2e7 / #94e2d5 / #fab387 / #a6e3a1 / #89b4fa neon palette.
 - **Icons:** JetBrainsMono Nerd Font - bundled JetBrainsMonoNerd.ttf from ~/.termux/font.ttf (same font used in Termux for eza icons). Play U+F04B, Pause U+F04C, Restart U+F01E - BMP codepoints only, because 5-digit Nerd codepoints (F040A etc.) split in WebView.
@@ -78,7 +79,7 @@ No PC, no Android Studio. Everything in Termux on Android:
 All patches via python3 heredocs writing files directly - no manual editing in nano, no && chains. Build + repack in separate blocks. Every fix was a clean rewrite or targeted patch, never patch-on-patch.
 
 
-## Progress - From Laggy Demo to v1.0
+## Progress - From Laggy Demo to v1.2.1
 
 ### v0.1 - First Demo
 - Basic Breakout: paddle, ball, bricks, score.
@@ -116,6 +117,14 @@ All patches via python3 heredocs writing files directly - no manual editing in n
 - Root cause 1: JS \uF040A parses as \uF040 + A - 5-digit codes need braces.
 - Root cause 2: Even with braces, WebView mangles supplementary-plane Nerd codes.
 - Fix: Switched to BMP Font Awesome codes - Play \uF04B, Pause \uF04C, Restart \uF01E. Top-right fixed first, bottom button fixed by forcing style.fontFamily = Nerd inline in JS.
+
+### v1.2 - Booster Icons + Shake Dim
+- Replaced capsule letters with drawn icons: multi-ball (3 balls), wide paddle (outward arrows), extra life (heart), slow ball (clock), shield.
+- Screen shake is stronger (9 on brick hits, 16 on boss hits) and also darkens the playfield slightly for extra impact, capped at 10% so it stays subtle.
+
+### v1.1 - Rotation Lock + Shield Booster
+- Locked game to portrait orientation + `configChanges` so rotating / resizing the screen no longer recreates the WebView and resets the run.
+- New D shield booster (10s, same duration as W): a barrier below the paddle bounces balls that missed the paddle and automatically picks capsules that would otherwise fall past it.
 
 ### v1.0 - Release
 - Custom Pillow icon to mipmap-xxxhdpi.
